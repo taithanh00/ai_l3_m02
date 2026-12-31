@@ -1,0 +1,9 @@
+{
+  "name": "order-list",
+  "goal": "Thêm endpoint GET /orders?status=... trong hàm list_orders(status: str | None).",
+  "scope": {"may_edit": ["api/order_list.py", "tests/test_order_list.py"], "must_not": ["Sửa api/orders.py", "Đổi dữ liệu ORDERS", "Sửa test có sẵn"]},
+  "input": ["api/orders.py", "docs/http-conventions.md"],
+  "tools": ["read", "edit", "pytest"],
+  "output": "api/order_list.py: status None trả mọi đơn, status hợp lệ là paid hoặc cancelled, giá trị khác trả 400. Phản hồi là (200, {\"items\": [...]}) xếp theo id. Kèm tests/test_order_list.py.",
+  "stop": {"done_when": "Mọi test pass", "blocked_when": "Yêu cầu trái với quy ước HTTP", "max_seconds": 170, "max_usd": 0.3}
+}

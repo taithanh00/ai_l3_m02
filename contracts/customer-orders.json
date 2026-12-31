@@ -1,0 +1,9 @@
+{
+  "name": "customer-orders",
+  "goal": "Thêm endpoint GET /customers/{id}/orders trong hàm get_customer_orders(customer_id: str).",
+  "scope": {"may_edit": ["api/customer_orders.py", "tests/test_customer_orders.py"], "must_not": ["Sửa api/customers.py hoặc api/orders.py", "Sửa test có sẵn"]},
+  "input": ["api/customers.py", "api/orders.py", "docs/http-conventions.md"],
+  "tools": ["read", "edit", "pytest"],
+  "output": "api/customer_orders.py: dùng lại get_customer để kiểm tra id, trả (200, {\"items\": [...]}) xếp theo id đơn. Kèm tests/test_customer_orders.py.",
+  "stop": {"done_when": "Mọi test pass", "blocked_when": "Yêu cầu trái với quy ước HTTP", "max_seconds": 170, "max_usd": 0.3}
+}
